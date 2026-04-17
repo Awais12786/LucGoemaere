@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Luc Goemaere | Resilience Architect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@400;600&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-15px)' },
+            },
+            blob: {
+              "0%": { transform: "translate(0px, 0px) scale(1)" },
+              "33%": { transform: "translate(30px, -50px) scale(1.1)" },
+              "66%": { transform: "translate(-20px, 20px) scale(0.9)" },
+              "100%": { transform: "translate(0px, 0px) scale(1)" }
+            }
+          },
+          animation: {
+            float: 'float 6s ease-in-out infinite',
+            blob: "blob 7s infinite",
+            spin: "spin 1s linear infinite",
+          },
+          "colors": {
+            "surface-container": "#ececff",
+            "background": "#fbf8ff",
+            "primary": "#3602a1",
+            "on-primary": "#ffffff",
+            "primary-container": "#4d2db7",
+            "secondary": "#4f5a9a",
+            "tertiary": "#745b00",
+            "on-tertiary-fixed": "#241a00",
+            "surface-container-low": "#f4f2ff",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-high": "#e5e6ff",
+            "on-surface": "#0b164a",
+            "on-surface-variant": "#484554",
+            "outline-variant": "#cac4d6",
+            "primary-fixed": "#e6deff",
+          },
+          "fontFamily": {
+            "headline": ["Manrope"],
+            "body": ["Manrope"],
+            "label": ["Inter"]
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .glass-nav {
+      background: rgba(251, 248, 255, 0.8);
+      backdrop-filter: blur(20px);
+    }
+
+    /* Modern scrollbar hiding utility */
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .animation-delay-2000 {
+      animation-delay: 2s;
+    }
+
+    .animation-delay-4000 {
+      animation-delay: 4s;
+    }
+  </style>
+</head>
+
+<body class="bg-background font-body text-on-surface antialiased overflow-x-hidden">
+
+  <nav
+    class="sticky top-0 z-50 transition bg-background/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm dark:shadow-none">
+    <div class="flex justify-between items-center px-4 md:px-8 py-3 md:py-4 max-w-7xl mx-auto">
+      <a class="text-xl md:text-2xl font-bold tracking-tighter text-indigo-950 dark:text-indigo-50"
+        href="#">Architectural Resilience</a>
+      <div class="hidden md:flex items-center space-x-8 font-manrope font-semibold tracking-tight text-sm">
+        <a class="text-indigo-900/70 dark:text-indigo-200/70 hover:text-indigo-950 dark:hover:text-white transition-colors"
+          href="#about">About</a>
+        <a class="text-indigo-900/70 dark:text-indigo-200/70 hover:text-indigo-950 dark:hover:text-white transition-colors"
+          href="#services">Services</a>
+        <a class="text-indigo-900/70 dark:text-indigo-200/70 hover:text-indigo-950 dark:hover:text-white transition-colors"
+          href="#philosophy">Philosophy</a>
+        <a class="text-indigo-900/70 dark:text-indigo-200/70 hover:text-indigo-950 dark:hover:text-white transition-colors"
+          href="#insights-wrapper">Insights</a>
+      </div>
+      <button onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})"
+        class="bg-primary text-on-primary px-4 md:px-6 py-2 rounded-xl font-manrope font-semibold tracking-tight text-xs md:text-sm scale-95 active:scale-90 transition-transform hover:bg-primary-container">
+        Book Call
+      </button>
+    </div>
+  </nav>
+
+  <header class="relative overflow-hidden pt-10 md:pt-24 pb-16 md:pb-24 px-4 md:px-8">
+    <div
+      class="absolute top-0 left-1/4 w-48 md:w-72 h-48 md:h-72 bg-primary/20 rounded-full mix-blend-multiply filter blur-2xl md:blur-3xl opacity-70 animate-blob">
+    </div>
+    <div
+      class="absolute top-0 right-1/4 w-48 md:w-72 h-48 md:h-72 bg-tertiary/20 rounded-full mix-blend-multiply filter blur-2xl md:blur-3xl opacity-70 animate-blob animation-delay-2000">
+    </div>
+    <div
+      class="absolute -bottom-8 left-1/3 w-48 md:w-72 h-48 md:h-72 bg-secondary/20 rounded-full mix-blend-multiply filter blur-2xl md:blur-3xl opacity-70 animate-blob animation-delay-4000">
+    </div>
+
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-10 md:gap-12 items-center relative z-10">
+      <div class="z-10 text-center lg:text-left mt-6 md:mt-0">
+        <span
+          class="inline-block py-1 px-3 rounded-full bg-primary/10 font-label text-[10px] md:text-xs tracking-widest uppercase text-primary font-semibold mb-4 md:mb-6">Resilience
+          Architect | M.Sc.Psy</span>
+        <h1
+          class="font-headline text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-on-surface leading-[1.15] md:leading-[1.1] tracking-tight mb-4 md:mb-6">
+          Future-Proof Your <br class="hidden sm:block" /><span
+            class="text-primary bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">Leadership.</span>
+        </h1>
+        <p
+          class="text-base sm:text-lg md:text-xl text-on-surface-variant mb-8 md:mb-10 max-w-lg mx-auto lg:mx-0 leading-relaxed">
+          Transform Stress into Strength with Science-Backed Metrics. Guiding C-Suite leaders across Benelux & EU to
+          achieve a 30% boost in leadership energy.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+          <button onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})"
+            class="bg-primary text-on-primary w-full sm:w-auto px-6 md:px-8 py-3 md:py-4 rounded-xl font-bold text-base md:text-lg shadow-lg shadow-primary/30 hover:scale-[1.02] transition-transform">
+            Book a Confidential Pilot Call
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="relative animate-float w-full max-w-[16rem] sm:max-w-[18rem] md:max-w-sm lg:max-w-md mx-auto z-10 mt-12 lg:mt-0">
+        <div
+          class="relative z-10 aspect-square rounded-[2rem] md:rounded-[2.5rem] overflow-hidden bg-surface-container-high shadow-2xl ring-4 ring-white/50">
+          <img class="w-full h-full object-cover" data-alt="Professional studio portrait"
+            src="https://media.licdn.com/dms/image/v2/D4E22AQGxuGoYxBayKg/feedshare-shrink_800/B4EZvdQAaoIEAk-/0/1768943519736?e=1778112000&v=beta&t=H4ov4HQIpU8_rysgfI4T0ZeoU6qGEf5m5KOSOfRJIbg" />
+          <div
+            class="absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-tertiary/10 mix-blend-overlay">
+          </div>
+        </div>
+
+        <div
+          class="absolute top-4 sm:top-8 -right-2 sm:-right-4 md:-right-10 z-20 bg-white/80 backdrop-blur-md border border-white/60 pl-4 md:pl-5 pr-2 py-1.5 md:py-2 rounded-[2rem] flex items-center gap-3 md:gap-4 shadow-[0_8px_30px_rgb(0,0,0,0.12)] scale-[0.8] sm:scale-90 md:scale-100 origin-right">
+          <div>
+            <p class="font-headline text-lg md:text-xl font-bold text-slate-800 leading-none">2.2+M</p>
+            <p class="text-[9px] md:text-[11px] text-slate-600 mt-1 font-medium">Verified users</p>
+          </div>
+          <div
+            class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#6dbf8b] flex items-center justify-center text-white shadow-sm border border-white/20">
+            <span class="material-symbols-outlined text-xl md:text-2xl">group</span>
+          </div>
+        </div>
+
+        <div
+          class="absolute bottom-20 sm:bottom-28 md:bottom-32 -right-2 sm:-right-4 md:-right-12 z-20 bg-white/80 backdrop-blur-md border border-white/60 p-1.5 md:p-2 pr-4 md:pr-6 rounded-[2rem] flex items-center gap-3 md:gap-4 shadow-[0_8px_30px_rgb(0,0,0,0.12)] scale-[0.8] sm:scale-90 md:scale-100 origin-right">
+          <div
+            class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/60 flex items-center justify-center text-slate-700 shadow-sm border border-white/60">
+            <span class="material-symbols-outlined text-xl md:text-2xl">trending_up</span>
+          </div>
+          <div>
+            <p class="text-[9px] md:text-[11px] text-slate-600 font-medium mb-1">Annual growth</p>
+            <p class="font-headline text-lg md:text-2xl font-bold text-slate-800 leading-none">85%</p>
+          </div>
+        </div>
+
+        <div
+          class="absolute bottom-2 sm:bottom-4 md:bottom-6 -left-2 sm:-left-4 md:-left-10 z-20 bg-white/80 backdrop-blur-md border border-white/60 p-1.5 md:p-2 pr-4 md:pr-6 rounded-[2rem] flex items-center gap-3 md:gap-4 shadow-[0_8px_30px_rgb(0,0,0,0.12)] scale-[0.8] sm:scale-90 md:scale-100 origin-left">
+          <div
+            class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#f6bd60] flex items-center justify-center text-slate-900 shadow-sm border border-white/20">
+            <span class="material-symbols-outlined text-xl md:text-2xl">bar_chart</span>
+          </div>
+          <div>
+            <p class="text-[9px] md:text-[11px] text-slate-600 font-medium mb-1">Total funding</p>
+            <p class="font-headline text-lg md:text-2xl font-bold text-slate-800 leading-none">$500,000</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto mt-16 md:mt-20 pt-8 md:pt-12 relative z-10" id="stats-section">
+      <div
+        class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 text-center bg-white/60 backdrop-blur-lg rounded-2xl md:rounded-3xl p-4 sm:p-6 md:p-8 shadow-sm border border-white">
+        <div>
+          <p class="font-headline text-3xl md:text-4xl font-bold text-primary"><span class="counter"
+              data-target="20">0</span>+</p>
+          <p class="font-label text-[10px] md:text-xs uppercase tracking-widest text-on-surface-variant mt-2">Years
+            Experience</p>
+        </div>
+        <div>
+          <p class="font-headline text-3xl md:text-4xl font-bold text-primary"><span class="counter"
+              data-target="30">0</span>%</p>
+          <p class="font-label text-[10px] md:text-xs uppercase tracking-widest text-on-surface-variant mt-2">Energy
+            Boost</p>
+        </div>
+        <div>
+          <p class="font-headline text-3xl md:text-4xl font-bold text-primary">Magna</p>
+          <p class="font-label text-[10px] md:text-xs uppercase tracking-widest text-on-surface-variant mt-2">Cum Laude
+          </p>
+        </div>
+        <div>
+          <p class="font-headline text-3xl md:text-4xl font-bold text-primary">C-Suite</p>
+          <p class="font-label text-[10px] md:text-xs uppercase tracking-widest text-on-surface-variant mt-2">Trusted
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="py-16 md:py-24 bg-surface-container-low px-4 md:px-8" id="about">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 md:gap-16 items-center">
+      <div class="order-2 lg:order-1 relative px-4 md:px-0">
+        <div class="rounded-2xl md:rounded-3xl overflow-hidden shadow-xl aspect-[4/5] bg-slate-200">
+          <img class="w-full h-full object-cover" data-alt="Luc Goemaere coaching" src="hero.jpg" />
+        </div>
+        <div
+          class="absolute -bottom-4 -right-2 md:-bottom-6 md:-right-6 bg-white p-4 md:p-6 rounded-xl md:rounded-2xl shadow-lg border border-outline-variant/10 scale-90 sm:scale-100 origin-bottom-right">
+          <div class="flex items-center gap-3 md:gap-4">
+            <div
+              class="w-10 h-10 md:w-12 md:h-12 bg-tertiary/20 rounded-full flex items-center justify-center text-tertiary">
+              <span class="material-symbols-outlined text-xl md:text-2xl"
+                style="font-variation-settings: 'FILL' 1;">psychology</span>
+            </div>
+            <div>
+              <p class="font-bold text-sm md:text-base text-primary">Master of Science</p>
+              <p class="text-[10px] md:text-xs text-on-surface-variant">Psychology, Ghent University</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="order-1 lg:order-2">
+        <h2 class="font-headline text-3xl sm:text-4xl font-bold mb-6 md:mb-8 leading-tight">Meet Luc Goemaere</h2>
+        <p class="text-base sm:text-lg text-on-surface-variant mb-6 leading-relaxed">
+          With over two decades of experience, Luc has dedicated his career to the psychology of performance and
+          resilience. Graduating Magna cum Laude with a Master's in Psychology from Ghent University, he bridges the gap
+          between scientific theory and real-world corporate application.
+        </p>
+        <p class="text-base sm:text-lg text-on-surface-variant mb-8 md:mb-10 leading-relaxed">
+          He doesn't just coach; he architectures resilient systems for leaders who face the highest levels of
+          professional demand.
+        </p>
+        <ul class="space-y-4">
+          <li class="flex items-start gap-3 md:gap-4">
+            <span class="material-symbols-outlined text-primary mt-0.5 md:mt-1 text-xl md:text-2xl">check_circle</span>
+            <span class="text-sm sm:text-base text-on-surface font-medium">Executive Board Member, Vlaams Instituut
+              Gezond Leven</span>
+          </li>
+          <li class="flex items-start gap-3 md:gap-4">
+            <span class="material-symbols-outlined text-primary mt-0.5 md:mt-1 text-xl md:text-2xl">check_circle</span>
+            <span class="text-sm sm:text-base text-on-surface font-medium">Founder, VITALITYMASTERS.eu</span>
+          </li>
+          <li class="flex items-start gap-3 md:gap-4">
+            <span class="material-symbols-outlined text-primary mt-0.5 md:mt-1 text-xl md:text-2xl">check_circle</span>
+            <span class="text-sm sm:text-base text-on-surface font-medium">Certified Marshall Goldsmith Executive Team
+              Coach</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="py-16 md:py-24 px-4 md:px-8 bg-white relative overflow-hidden" id="experience">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 md:gap-12 lg:gap-16 items-center">
+
+      <div class="lg:col-span-5 mb-4 lg:mb-0">
+        <span
+          class="font-label text-[10px] md:text-xs tracking-widest uppercase text-primary font-bold mb-4 block">Professional
+          Journey</span>
+        <h2 class="font-headline text-3xl sm:text-4xl md:text-5xl font-bold mb-4 md:mb-6 leading-tight">A Legacy of <br
+            class="hidden lg:block" />Leadership</h2>
+        <p class="text-base md:text-lg text-on-surface-variant leading-relaxed mb-6 md:mb-8 max-w-md">
+          Over two decades of shaping teams, resolving conflicts, and elevating executive performance across top
+          institutions.
+        </p>
+        <div class="flex items-center gap-3 md:gap-4">
+          <div
+            class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary shadow-sm border border-primary/20">
+            <span class="material-symbols-outlined text-xl md:text-2xl">timeline</span>
+          </div>
+          <p class="text-xs md:text-sm font-bold text-slate-700 uppercase tracking-widest">20+ Years Active</p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4 md:gap-6 relative z-10">
+
+        <div
+          class="bg-white border border-slate-100 rounded-2xl md:rounded-[2rem] p-6 md:p-8 shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
+          <div
+            class="absolute -top-12 -right-12 w-32 h-32 bg-primary/5 rounded-full z-0 group-hover:scale-150 transition-transform duration-500">
+          </div>
+          <div class="relative z-10">
+            <p
+              class="text-[9px] md:text-[10px] font-bold text-primary tracking-widest uppercase mb-4 bg-primary/10 inline-block px-3 py-1.5 rounded-full">
+              2019 - Present</p>
+            <h3 class="font-headline text-lg md:text-xl font-bold mb-2 group-hover:text-primary transition-colors">
+              Executive Board Member</h3>
+            <p class="text-xs md:text-sm font-bold text-slate-800 mb-3 md:mb-4">Vlaams Instituut Gezond Leven</p>
+            <p class="text-xs md:text-sm text-slate-500 leading-relaxed">Steering strategic initiatives for health,
+              vitality, and well-being at a national level.</p>
+          </div>
+        </div>
+
+        <div
+          class="bg-white border border-slate-100 rounded-2xl md:rounded-[2rem] p-6 md:p-8 shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
+          <div
+            class="absolute -top-12 -right-12 w-32 h-32 bg-tertiary/5 rounded-full z-0 group-hover:scale-150 transition-transform duration-500">
+          </div>
+          <div class="relative z-10">
+            <p
+              class="text-[9px] md:text-[10px] font-bold text-tertiary tracking-widest uppercase mb-4 bg-tertiary/10 inline-block px-3 py-1.5 rounded-full">
+              2017 - Present</p>
+            <h3 class="font-headline text-lg md:text-xl font-bold mb-2 group-hover:text-tertiary transition-colors">
+              Founder & Exec Coach</h3>
+            <p class="text-xs md:text-sm font-bold text-slate-800 mb-3 md:mb-4">VITALITYMASTERS.eu</p>
+            <p class="text-xs md:text-sm text-slate-500 leading-relaxed">"What you measure, you can change." Guiding
+              leaders through data-driven executive coaching.</p>
+          </div>
+        </div>
+
+        <div
+          class="bg-white border border-slate-100 rounded-2xl md:rounded-[2rem] p-6 md:p-8 shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
+          <div
+            class="absolute -top-12 -right-12 w-32 h-32 bg-secondary/5 rounded-full z-0 group-hover:scale-150 transition-transform duration-500">
+          </div>
+          <div class="relative z-10">
+            <p
+              class="text-[9px] md:text-[10px] font-bold text-secondary tracking-widest uppercase mb-4 bg-secondary/10 inline-block px-3 py-1.5 rounded-full">
+              2009 - Present</p>
+            <h3 class="font-headline text-lg md:text-xl font-bold mb-2 group-hover:text-secondary transition-colors">
+              Consultant & Trainer</h3>
+            <p class="text-xs md:text-sm font-bold text-slate-800 mb-3 md:mb-4">WELL2WORK</p>
+            <p class="text-xs md:text-sm text-slate-500 leading-relaxed">Providing high-level HR sparring partnerships
+              for performance and psychosocial well-being at work.</p>
+          </div>
+        </div>
+
+        <div
+          class="bg-white border border-slate-100 rounded-2xl md:rounded-[2rem] p-6 md:p-8 shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
+          <div
+            class="absolute -top-12 -right-12 w-32 h-32 bg-primary/5 rounded-full z-0 group-hover:scale-150 transition-transform duration-500">
+          </div>
+          <div class="relative z-10">
+            <p
+              class="text-[9px] md:text-[10px] font-bold text-primary tracking-widest uppercase mb-4 bg-primary/10 inline-block px-3 py-1.5 rounded-full">
+              2002 - Present</p>
+            <h3 class="font-headline text-lg md:text-xl font-bold mb-2 group-hover:text-primary transition-colors">
+              Executive Board Member</h3>
+            <p class="text-xs md:text-sm font-bold text-slate-800 mb-3 md:mb-4">Prebes vzw</p>
+            <p class="text-xs md:text-sm text-slate-500 leading-relaxed">Chairman Taskforce Psychosocial Wellbeing at
+              Work, advocating for sustainable corporate health.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <section class="py-16 md:py-24 px-4 md:px-8" id="services">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-10 md:mb-16">
+        <h2 class="font-headline text-3xl md:text-4xl font-bold mb-4">Core Resilience Services</h2>
+        <p class="text-sm md:text-base text-on-surface-variant max-w-2xl mx-auto">Bespoke strategic interventions
+          designed for the unique pressures of the C-Suite and executive HR.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        <div
+          class="bg-surface-container-lowest p-6 md:p-8 rounded-2xl md:rounded-3xl border border-outline-variant/10 hover:shadow-xl transition-all duration-300 hover:-translate-y-2 group">
+          <div
+            class="w-12 h-12 md:w-14 md:h-14 bg-surface-container-high rounded-xl md:rounded-2xl flex items-center justify-center mb-5 md:mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-2xl md:text-3xl">insights</span>
+          </div>
+          <h3 class="font-headline text-lg md:text-xl font-bold mb-2 md:mb-3">Executive & Leadership Coaching</h3>
+          <p class="text-xs md:text-sm text-on-surface-variant leading-relaxed">1-on-1 resilience building focusing on
+            neural recovery and decision-making clarity.</p>
+        </div>
+        <div
+          class="bg-surface-container-lowest p-6 md:p-8 rounded-2xl md:rounded-3xl border border-outline-variant/10 hover:shadow-xl transition-all duration-300 hover:-translate-y-2 group">
+          <div
+            class="w-12 h-12 md:w-14 md:h-14 bg-surface-container-high rounded-xl md:rounded-2xl flex items-center justify-center mb-5 md:mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-2xl md:text-3xl">corporate_fare</span>
+          </div>
+          <h3 class="font-headline text-lg md:text-xl font-bold mb-2 md:mb-3">HR & Management Consulting</h3>
+          <p class="text-xs md:text-sm text-on-surface-variant leading-relaxed">Strategic framework design for
+            organizational health and sustainable performance culture.</p>
+        </div>
+        <div
+          class="bg-surface-container-lowest p-6 md:p-8 rounded-2xl md:rounded-3xl border border-outline-variant/10 hover:shadow-xl transition-all duration-300 hover:-translate-y-2 group">
+          <div
+            class="w-12 h-12 md:w-14 md:h-14 bg-surface-container-high rounded-xl md:rounded-2xl flex items-center justify-center mb-5 md:mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-2xl md:text-3xl">healing</span>
+          </div>
+          <h3 class="font-headline text-lg md:text-xl font-bold mb-2 md:mb-3">Psychosocial Wellbeing</h3>
+          <p class="text-xs md:text-sm text-on-surface-variant leading-relaxed">Evidence-based programs addressing
+            burnout prevention and stress management metrics.</p>
+        </div>
+        <div
+          class="bg-surface-container-lowest p-6 md:p-8 rounded-2xl md:rounded-3xl border border-outline-variant/10 hover:shadow-xl transition-all duration-300 hover:-translate-y-2 group">
+          <div
+            class="w-12 h-12 md:w-14 md:h-14 bg-surface-container-high rounded-xl md:rounded-2xl flex items-center justify-center mb-5 md:mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-2xl md:text-3xl">campaign</span>
+          </div>
+          <h3 class="font-headline text-lg md:text-xl font-bold mb-2 md:mb-3">Keynotes & Public Speaking</h3>
+          <p class="text-xs md:text-sm text-on-surface-variant leading-relaxed">Engaging talks on the 'Science of
+            Resilience' for leadership summits and corporate events.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24 bg-surface-container-low px-4 md:px-8 overflow-hidden relative" id="philosophy">
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 md:mb-16">
+        <div class="max-w-2xl">
+          <span
+            class="font-label text-[10px] md:text-xs tracking-widest uppercase text-primary font-bold mb-3 md:mb-4 block">The
+            Method</span>
+          <h2 class="font-headline text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">The Science of <br
+              class="hidden sm:block" />Sustainable Leadership</h2>
+        </div>
+        <div class="mt-6 lg:mt-0">
+          <p class="text-sm md:text-base text-on-surface-variant max-w-sm lg:max-w-xs">Moving beyond "wellness" into
+            architectural resilience and cognitive endurance.</p>
+        </div>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        <div
+          class="bg-surface-container-lowest p-6 md:p-10 rounded-2xl md:rounded-3xl relative hover:shadow-lg transition-shadow">
+          <div class="text-5xl md:text-6xl font-black text-primary/5 absolute top-4 right-6 md:right-8">01</div>
+          <h4 class="font-headline text-xl md:text-2xl font-bold mb-4 md:mb-6 mt-4 md:mt-0">Emotional Intelligence (EQ)
+          </h4>
+          <p class="text-xs md:text-sm text-on-surface-variant leading-relaxed mb-6 md:mb-8">The cornerstone of
+            high-impact leadership. We map EQ metrics to real-world negotiation and team dynamics.</p>
+          <div class="bg-primary/5 rounded-xl md:rounded-2xl p-3 md:p-4 flex items-center gap-3">
+            <span class="w-2 h-2 rounded-full bg-primary shrink-0"></span>
+            <span class="text-[10px] md:text-xs font-bold text-primary uppercase tracking-tighter">Resilience Pulse: 98%
+              Retention</span>
+          </div>
+        </div>
+        <div
+          class="bg-surface-container-lowest p-6 md:p-10 rounded-2xl md:rounded-3xl relative hover:shadow-lg transition-shadow">
+          <div class="text-5xl md:text-6xl font-black text-primary/5 absolute top-4 right-6 md:right-8">02</div>
+          <h4 class="font-headline text-xl md:text-2xl font-bold mb-4 md:mb-6 mt-4 md:mt-0">Metric-Based Recovery</h4>
+          <p class="text-xs md:text-sm text-on-surface-variant leading-relaxed mb-6 md:mb-8">Data-driven protocols for
+            physiological reset. Using bio-feedback to optimize executive cognitive load.</p>
+          <div class="bg-tertiary/10 rounded-xl md:rounded-2xl p-3 md:p-4 flex items-center gap-3">
+            <span class="w-2 h-2 rounded-full bg-tertiary shrink-0"></span>
+            <span class="text-[10px] md:text-xs font-bold text-tertiary uppercase tracking-tighter">Energy Boost: +30%
+              Avg</span>
+          </div>
+        </div>
+        <div
+          class="bg-surface-container-lowest p-6 md:p-10 rounded-2xl md:rounded-3xl relative hover:shadow-lg transition-shadow sm:col-span-2 lg:col-span-1">
+          <div class="text-5xl md:text-6xl font-black text-primary/5 absolute top-4 right-6 md:right-8">03</div>
+          <h4 class="font-headline text-xl md:text-2xl font-bold mb-4 md:mb-6 mt-4 md:mt-0">The Post-Peak Playbook</h4>
+          <p class="text-xs md:text-sm text-on-surface-variant leading-relaxed mb-6 md:mb-8">Specialized strategies for
+            high-stakes mission completion and avoiding the 'Success Crash'.</p>
+          <div class="bg-secondary/10 rounded-xl md:rounded-2xl p-3 md:p-4 flex items-center gap-3">
+            <span class="w-2 h-2 rounded-full bg-secondary shrink-0"></span>
+            <span class="text-[10px] md:text-xs font-bold text-secondary uppercase tracking-tighter">Focus Retention:
+              Stable</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24 bg-white px-4 md:px-8 overflow-hidden" id="testimonials">
+    <div class="max-w-7xl mx-auto relative">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-16">
+        <div class="max-w-2xl">
+          <span
+            class="font-label text-[10px] md:text-xs tracking-widest uppercase text-primary font-bold mb-3 md:mb-4 block">Success
+            Stories</span>
+          <h2 class="font-headline text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">Trusted by Industry <br
+              class="hidden sm:block" />Leaders</h2>
+        </div>
+        <div class="mt-4 md:mt-0 text-sm md:text-base text-on-surface-variant max-w-sm">
+          Real results from executives who optimized their performance and resilience.
+        </div>
+      </div>
+
+      <div id="testimonials-track"
+        class="flex overflow-x-auto hide-scrollbar gap-4 md:gap-6 pb-4 snap-x snap-mandatory px-2 -mx-2 md:px-0 md:mx-0 scroll-smooth">
+
+        <div
+          class="bg-surface-container-low rounded-2xl md:rounded-[2rem] p-6 md:p-8 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-slate-100 shrink-0 w-[85vw] sm:w-[350px] md:w-[400px] snap-start flex flex-col justify-between transition-shadow duration-300">
+          <div>
+            <span class="material-symbols-outlined text-primary/30 text-4xl md:text-5xl mb-4 block"
+              style="font-variation-settings: 'FILL' 1;">format_quote</span>
+            <p class="text-sm md:text-base text-on-surface-variant leading-relaxed mb-6 font-medium">"Luc's methodology
+              completely shifted my approach to executive stress. The metric-based recovery is an absolute game-changer
+              for high-stakes M&A periods."</p>
+          </div>
+          <div class="flex items-center gap-4 border-t border-slate-200/60 pt-4 md:pt-5">
+            <img class="w-10 h-10 md:w-12 md:h-12 rounded-full object-cover bg-slate-300 border border-white shadow-sm"
+              src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=150&auto=format&fit=crop"
+              alt="Reviewer">
+            <div>
+              <h5 class="font-bold text-sm md:text-base text-slate-800 leading-tight">Mark V.</h5>
+              <p class="text-[10px] md:text-xs text-slate-500 font-label tracking-wide">CEO, TechLogistics EU</p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-surface-container-low rounded-2xl md:rounded-[2rem] p-6 md:p-8 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-slate-100 shrink-0 w-[85vw] sm:w-[350px] md:w-[400px] snap-start flex flex-col justify-between transition-shadow duration-300">
+          <div>
+            <span class="material-symbols-outlined text-tertiary/30 text-4xl md:text-5xl mb-4 block"
+              style="font-variation-settings: 'FILL' 1;">format_quote</span>
+            <p class="text-sm md:text-base text-on-surface-variant leading-relaxed mb-6 font-medium">"Moving past
+              generic wellness into true architectural resilience gave our leadership team the cognitive endurance
+              needed to scale the company by 200%."</p>
+          </div>
+          <div class="flex items-center gap-4 border-t border-slate-200/60 pt-4 md:pt-5">
+            <img class="w-10 h-10 md:w-12 md:h-12 rounded-full object-cover bg-slate-300 border border-white shadow-sm"
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=150&auto=format&fit=crop"
+              alt="Reviewer">
+            <div>
+              <h5 class="font-bold text-sm md:text-base text-slate-800 leading-tight">Sarah O.</h5>
+              <p class="text-[10px] md:text-xs text-slate-500 font-label tracking-wide">CHRO, FinServe Group</p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-surface-container-low rounded-2xl md:rounded-[2rem] p-6 md:p-8 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-slate-100 shrink-0 w-[85vw] sm:w-[350px] md:w-[400px] snap-start flex flex-col justify-between transition-shadow duration-300">
+          <div>
+            <span class="material-symbols-outlined text-secondary/30 text-4xl md:text-5xl mb-4 block"
+              style="font-variation-settings: 'FILL' 1;">format_quote</span>
+            <p class="text-sm md:text-base text-on-surface-variant leading-relaxed mb-6 font-medium">"I used to hit a
+              wall every Thursday. By implementing the post-peak playbook, my energy and focus retention have remained
+              incredibly stable throughout the week."</p>
+          </div>
+          <div class="flex items-center gap-4 border-t border-slate-200/60 pt-4 md:pt-5">
+            <img class="w-10 h-10 md:w-12 md:h-12 rounded-full object-cover bg-slate-300 border border-white shadow-sm"
+              src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=150&auto=format&fit=crop"
+              alt="Reviewer">
+            <div>
+              <h5 class="font-bold text-sm md:text-base text-slate-800 leading-tight">David K.</h5>
+              <p class="text-[10px] md:text-xs text-slate-500 font-label tracking-wide">Managing Partner, Global
+                Consulting</p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-surface-container-low rounded-2xl md:rounded-[2rem] p-6 md:p-8 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-slate-100 shrink-0 w-[85vw] sm:w-[350px] md:w-[400px] snap-start flex flex-col justify-between transition-shadow duration-300">
+          <div>
+            <span class="material-symbols-outlined text-primary/30 text-4xl md:text-5xl mb-4 block"
+              style="font-variation-settings: 'FILL' 1;">format_quote</span>
+            <p class="text-sm md:text-base text-on-surface-variant leading-relaxed mb-6 font-medium">"The clarity I
+              gained from the 1-on-1 sessions was profound. Luc translates complex psychology into actionable, everyday
+              leadership strategies."</p>
+          </div>
+          <div class="flex items-center gap-4 border-t border-slate-200/60 pt-4 md:pt-5">
+            <img class="w-10 h-10 md:w-12 md:h-12 rounded-full object-cover bg-slate-300 border border-white shadow-sm"
+              src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=150&auto=format&fit=crop"
+              alt="Reviewer">
+            <div>
+              <h5 class="font-bold text-sm md:text-base text-slate-800 leading-tight">Elena R.</h5>
+              <p class="text-[10px] md:text-xs text-slate-500 font-label tracking-wide">VP Operations</p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-surface-container-low rounded-2xl md:rounded-[2rem] p-6 md:p-8 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-slate-100 shrink-0 w-[85vw] sm:w-[350px] md:w-[400px] snap-start flex flex-col justify-between transition-shadow duration-300">
+          <div>
+            <span class="material-symbols-outlined text-tertiary/30 text-4xl md:text-5xl mb-4 block"
+              style="font-variation-settings: 'FILL' 1;">format_quote</span>
+            <p class="text-sm md:text-base text-on-surface-variant leading-relaxed mb-6 font-medium">"Our executive
+              team's dynamic changed completely. Emotional intelligence went from being a buzzword to a measurable KPI
+              that impacted our bottom line."</p>
+          </div>
+          <div class="flex items-center gap-4 border-t border-slate-200/60 pt-4 md:pt-5">
+            <img class="w-10 h-10 md:w-12 md:h-12 rounded-full object-cover bg-slate-300 border border-white shadow-sm"
+              src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=150&auto=format&fit=crop"
+              alt="Reviewer">
+            <div>
+              <h5 class="font-bold text-sm md:text-base text-slate-800 leading-tight">Thomas J.</h5>
+              <p class="text-[10px] md:text-xs text-slate-500 font-label tracking-wide">Executive Board Member</p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-surface-container-low rounded-2xl md:rounded-[2rem] p-6 md:p-8 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-slate-100 shrink-0 w-[85vw] sm:w-[350px] md:w-[400px] snap-start flex flex-col justify-between transition-shadow duration-300">
+          <div>
+            <span class="material-symbols-outlined text-secondary/30 text-4xl md:text-5xl mb-4 block"
+              style="font-variation-settings: 'FILL' 1;">format_quote</span>
+            <p class="text-sm md:text-base text-on-surface-variant leading-relaxed mb-6 font-medium">"Luc is
+              unparalleled when it comes to understanding the physiological burden of leadership. The bio-feedback
+              optimization was incredibly revealing."</p>
+          </div>
+          <div class="flex items-center gap-4 border-t border-slate-200/60 pt-4 md:pt-5">
+            <img class="w-10 h-10 md:w-12 md:h-12 rounded-full object-cover bg-slate-300 border border-white shadow-sm"
+              src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=150&auto=format&fit=crop"
+              alt="Reviewer">
+            <div>
+              <h5 class="font-bold text-sm md:text-base text-slate-800 leading-tight">Claire M.</h5>
+              <p class="text-[10px] md:text-xs text-slate-500 font-label tracking-wide">Director of Strategy</p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-surface-container-low rounded-2xl md:rounded-[2rem] p-6 md:p-8 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-slate-100 shrink-0 w-[85vw] sm:w-[350px] md:w-[400px] snap-start flex flex-col justify-between transition-shadow duration-300">
+          <div>
+            <span class="material-symbols-outlined text-primary/30 text-4xl md:text-5xl mb-4 block"
+              style="font-variation-settings: 'FILL' 1;">format_quote</span>
+            <p class="text-sm md:text-base text-on-surface-variant leading-relaxed mb-6 font-medium">"As a founder,
+              burnout is a constant threat. Working with Luc helped me create an architectural framework that prevents
+              exhaustion before it starts."</p>
+          </div>
+          <div class="flex items-center gap-4 border-t border-slate-200/60 pt-4 md:pt-5">
+            <img class="w-10 h-10 md:w-12 md:h-12 rounded-full object-cover bg-slate-300 border border-white shadow-sm"
+              src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=150&auto=format&fit=crop"
+              alt="Reviewer">
+            <div>
+              <h5 class="font-bold text-sm md:text-base text-slate-800 leading-tight">Johan B.</h5>
+              <p class="text-[10px] md:text-xs text-slate-500 font-label tracking-wide">Founder & CEO</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="flex items-center justify-between mt-6 md:mt-8 px-2 md:px-0">
+        <div id="testimonial-dots" class="flex items-center gap-2">
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="prev-testimonial"
+            class="w-10 h-10 md:w-12 md:h-12 rounded-full border border-primary/20 flex items-center justify-center text-primary hover:bg-primary hover:text-white hover:border-primary transition-all active:scale-95 shadow-sm hover:shadow-md">
+            <span class="material-symbols-outlined">arrow_back</span>
+          </button>
+          <button id="next-testimonial"
+            class="w-10 h-10 md:w-12 md:h-12 rounded-full border border-primary/20 flex items-center justify-center text-primary hover:bg-primary hover:text-white hover:border-primary transition-all active:scale-95 shadow-sm hover:shadow-md">
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <section id="insights-wrapper" class="relative bg-background" style="height: 350vh;">
+    <div class="sticky top-0 h-screen flex flex-col justify-center overflow-hidden py-8 md:py-12">
+
+      <div class="max-w-7xl mx-auto px-4 md:px-8 w-full shrink-0 mb-6 md:mb-12">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-2xl sm:text-3xl md:text-4xl font-bold">Featured Insights</h2>
+          <a class="hidden sm:flex items-center gap-2 text-primary text-sm md:text-base font-bold border-b-2 border-primary/20 hover:border-primary transition-all pb-1"
+            href="#">
+            All Perspectives <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="w-full overflow-hidden">
+        <div id="cards-track"
+          class="flex items-stretch gap-4 md:gap-8 px-4 md:px-[5vw] lg:px-[10vw] w-max will-change-transform ease-out">
+
+          <article
+            class="group w-[85vw] sm:w-[320px] md:w-[400px] shrink-0 bg-white rounded-2xl md:rounded-[2rem] p-4 md:p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:-translate-y-2 transition-all duration-500 flex flex-col">
+            <div
+              class="aspect-[16/10] rounded-xl md:rounded-2xl overflow-hidden mb-4 md:mb-5 bg-surface-container-high relative">
+              <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                data-alt="Abstract conceptual image"
+                src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2940&auto=format&fit=crop" />
+            </div>
+            <div class="flex flex-col flex-grow">
+              <h4
+                class="font-headline text-lg md:text-xl font-bold mb-2 md:mb-3 group-hover:text-primary transition-colors line-clamp-2">
+                How to recognize overload before exhaustion hits</h4>
+              <p class="text-on-surface-variant text-xs md:text-sm mb-4 md:mb-6 leading-relaxed line-clamp-3">
+                Understanding the subtle physiological markers of executive burnout before they impact the bottom line.
+              </p>
+              <a class="mt-auto inline-flex items-center gap-1.5 md:gap-2 text-[10px] md:text-xs font-bold uppercase tracking-widest text-primary w-fit hover:text-primary-container transition-colors"
+                href="#">
+                Read on LinkedIn <span class="material-symbols-outlined text-xs md:text-sm">open_in_new</span>
+              </a>
+            </div>
+          </article>
+
+          <article
+            class="group w-[85vw] sm:w-[320px] md:w-[400px] shrink-0 bg-white rounded-2xl md:rounded-[2rem] p-4 md:p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:-translate-y-2 transition-all duration-500 flex flex-col">
+            <div
+              class="aspect-[16/10] rounded-xl md:rounded-2xl overflow-hidden mb-4 md:mb-5 bg-surface-container-high relative">
+              <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                data-alt="Minimalist architectural stairs"
+                src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=2940&auto=format&fit=crop" />
+            </div>
+            <div class="flex flex-col flex-grow">
+              <h4
+                class="font-headline text-lg md:text-xl font-bold mb-2 md:mb-3 group-hover:text-primary transition-colors line-clamp-2">
+                The Post-Peak Recovery Playbook for C-Suite</h4>
+              <p class="text-on-surface-variant text-xs md:text-sm mb-4 md:mb-6 leading-relaxed line-clamp-3">A protocol
+                for maintaining mental equilibrium after major corporate milestones and mergers.</p>
+              <a class="mt-auto inline-flex items-center gap-1.5 md:gap-2 text-[10px] md:text-xs font-bold uppercase tracking-widest text-primary w-fit hover:text-primary-container transition-colors"
+                href="#">
+                Read on LinkedIn <span class="material-symbols-outlined text-xs md:text-sm">open_in_new</span>
+              </a>
+            </div>
+          </article>
+
+          <article
+            class="group w-[85vw] sm:w-[320px] md:w-[400px] shrink-0 bg-white rounded-2xl md:rounded-[2rem] p-4 md:p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:-translate-y-2 transition-all duration-500 flex flex-col">
+            <div
+              class="aspect-[16/10] rounded-xl md:rounded-2xl overflow-hidden mb-4 md:mb-5 bg-surface-container-high relative">
+              <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                data-alt="Two people conversing"
+                src="https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=2874&auto=format&fit=crop" />
+            </div>
+            <div class="flex flex-col flex-grow">
+              <h4
+                class="font-headline text-lg md:text-xl font-bold mb-2 md:mb-3 group-hover:text-primary transition-colors line-clamp-2">
+                Why Emotional Intelligence is the hardest skill for HR</h4>
+              <p class="text-on-surface-variant text-xs md:text-sm mb-4 md:mb-6 leading-relaxed line-clamp-3">Breaking
+                down the complexity of EQ implementation in organizational strategy and culture.</p>
+              <a class="mt-auto inline-flex items-center gap-1.5 md:gap-2 text-[10px] md:text-xs font-bold uppercase tracking-widest text-primary w-fit hover:text-primary-container transition-colors"
+                href="#">
+                Read on LinkedIn <span class="material-symbols-outlined text-xs md:text-sm">open_in_new</span>
+              </a>
+            </div>
+          </article>
+
+          <article
+            class="group w-[85vw] sm:w-[320px] md:w-[400px] shrink-0 bg-white rounded-2xl md:rounded-[2rem] p-4 md:p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:-translate-y-2 transition-all duration-500 flex flex-col">
+            <div
+              class="aspect-[16/10] rounded-xl md:rounded-2xl overflow-hidden mb-4 md:mb-5 bg-surface-container-high relative">
+              <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                data-alt="Brainstorming session"
+                src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=2940&auto=format&fit=crop" />
+            </div>
+            <div class="flex flex-col flex-grow">
+              <h4
+                class="font-headline text-lg md:text-xl font-bold mb-2 md:mb-3 group-hover:text-primary transition-colors line-clamp-2">
+                The Neuroscience of Decision Fatigue</h4>
+              <p class="text-on-surface-variant text-xs md:text-sm mb-4 md:mb-6 leading-relaxed line-clamp-3">Why
+                high-performing executives make worse decisions after 3 PM, and how to structure your day to prevent it.
+              </p>
+              <a class="mt-auto inline-flex items-center gap-1.5 md:gap-2 text-[10px] md:text-xs font-bold uppercase tracking-widest text-primary w-fit hover:text-primary-container transition-colors"
+                href="#">
+                Read on LinkedIn <span class="material-symbols-outlined text-xs md:text-sm">open_in_new</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="sm:hidden px-4 mt-6 text-center">
+        <a class="inline-flex items-center gap-2 text-primary text-sm font-bold border-b-2 border-primary/20 hover:border-primary transition-all pb-1"
+          href="#">
+          All Perspectives <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-16 md:py-24 px-4 md:px-8">
+    <div class="max-w-7xl mx-auto bg-primary rounded-3xl md:rounded-[3rem] overflow-hidden relative shadow-2xl">
+      <div class="absolute inset-0 opacity-10 pointer-events-none">
+        <svg class="w-full h-full fill-white" viewbox="0 0 100 100" preserveAspectRatio="none">
+          <circle cx="100" cy="0" r="40"></circle>
+          <circle cx="0" cy="100" r="30"></circle>
+        </svg>
+      </div>
+
+      <div class="relative z-10 p-6 sm:p-10 md:p-20 grid lg:grid-cols-2 gap-10 md:gap-16 items-center">
+        <div class="text-white text-center lg:text-left mt-4 lg:mt-0">
+          <h2 class="font-headline text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 md:mb-6 leading-tight">Ready to
+            Regain Your Clarity and Energy?</h2>
+          <p class="text-primary-fixed text-base md:text-lg mb-8 md:mb-10 opacity-90 max-w-lg mx-auto lg:mx-0">Secure a
+            confidential conversation to explore how the Science of Resilience can elevate your specific leadership
+            journey.</p>
+
+          <div class="flex items-center justify-center lg:justify-start gap-4 md:gap-6">
+            <div class="flex -space-x-3">
+              <div
+                class="w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-primary bg-slate-200 overflow-hidden shadow-sm">
+                <img class="w-full h-full object-cover" data-alt="Portrait 1"
+                  src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=200&auto=format&fit=crop" />
+              </div>
+              <div
+                class="w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-primary bg-slate-300 overflow-hidden shadow-sm">
+                <img class="w-full h-full object-cover" data-alt="Portrait 2"
+                  src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=200&auto=format&fit=crop" />
+              </div>
+              <div
+                class="w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-primary bg-slate-400 overflow-hidden shadow-sm">
+                <img class="w-full h-full object-cover" data-alt="Portrait 3"
+                  src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=200&auto=format&fit=crop" />
+              </div>
+            </div>
+            <p class="text-xs md:text-sm font-semibold text-primary-fixed">Trusted by leaders at top EU firms</p>
+          </div>
+        </div>
+
+        <div
+          class="bg-white p-6 sm:p-8 md:p-10 rounded-2xl md:rounded-[2rem] shadow-xl relative min-h-[380px] flex flex-col justify-center">
+
+          <form id="contactForm" class="space-y-4 md:space-y-5 transition-all duration-500 w-full"
+            onsubmit="handleFormSubmit(event)">
+            <div>
+              <label
+                class="block font-label text-[10px] uppercase tracking-widest text-slate-500 font-semibold mb-1.5 md:mb-2">Full
+                Name</label>
+              <input required
+                class="w-full bg-slate-50 border-b-2 border-slate-200 text-slate-900 p-2.5 md:p-3 rounded-t-lg focus:ring-0 focus:border-primary focus:bg-slate-100 transition-colors placeholder:text-slate-400 text-sm md:text-base"
+                placeholder="Johnathan Doe" type="text" />
+            </div>
+            <div>
+              <label
+                class="block font-label text-[10px] uppercase tracking-widest text-slate-500 font-semibold mb-1.5 md:mb-2">Corporate
+                Email</label>
+              <input required
+                class="w-full bg-slate-50 border-b-2 border-slate-200 text-slate-900 p-2.5 md:p-3 rounded-t-lg focus:ring-0 focus:border-primary focus:bg-slate-100 transition-colors placeholder:text-slate-400 text-sm md:text-base"
+                placeholder="j.doe@company.com" type="email" />
+            </div>
+            <div>
+              <label
+                class="block font-label text-[10px] uppercase tracking-widest text-slate-500 font-semibold mb-1.5 md:mb-2">Message
+                (Optional)</label>
+              <textarea
+                class="w-full bg-slate-50 border-b-2 border-slate-200 text-slate-900 p-2.5 md:p-3 rounded-t-lg focus:ring-0 focus:border-primary focus:bg-slate-100 transition-colors placeholder:text-slate-400 h-20 md:h-24 resize-none text-sm md:text-base"
+                placeholder="Briefly describe your goals..."></textarea>
+            </div>
+            <button id="submitBtn" type="submit"
+              class="flex justify-center items-center w-full bg-tertiary text-white py-3 md:py-4 rounded-xl font-bold text-base md:text-lg hover:bg-[#5c4800] shadow-md hover:shadow-lg transition-all mt-6 md:mt-8">
+              Book Your Confidential Pilot Call
+            </button>
+          </form>
+
+          <div id="thankYouMsg"
+            class="hidden flex-col items-center justify-center text-center space-y-3 md:space-y-4 py-8 absolute inset-0 bg-white rounded-2xl md:rounded-[2rem] z-20">
+            <div
+              class="w-16 h-16 md:w-20 md:h-20 bg-[#6dbf8b]/10 rounded-full flex items-center justify-center text-[#6dbf8b] mb-2 md:mb-4">
+              <span class="material-symbols-outlined text-4xl md:text-5xl">check_circle</span>
+            </div>
+            <h3 class="font-headline text-2xl md:text-3xl font-bold text-slate-800">Thank You!</h3>
+            <p class="text-slate-500 text-xs md:text-sm max-w-[16rem] md:max-w-xs mx-auto px-4">Your request has been
+              securely submitted. We will be in touch with you shortly to schedule the call.</p>
+            <button type="button" onclick="resetForm()"
+              class="mt-4 md:mt-6 text-primary font-bold text-xs md:text-sm border-b-2 border-primary/20 hover:border-primary transition-all pb-1 flex items-center gap-1 md:gap-2">
+              <span class="material-symbols-outlined text-xs md:text-sm">refresh</span> Send another message
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-indigo-950 w-full mt-8">
+    <div
+      class="flex flex-col md:flex-row justify-between items-center text-center md:text-left px-6 md:px-12 py-10 md:py-12 max-w-7xl mx-auto w-full gap-8 md:gap-0">
+      <div>
+        <span class="text-lg md:text-xl font-black text-white">Architectural Resilience</span>
+        <p class="text-slate-400 text-[10px] md:text-xs mt-2 md:mt-3 font-manrope tracking-widest uppercase">© 2024
+          Executive Resilience & Leadership.</p>
+      </div>
+      <div
+        class="flex flex-wrap justify-center gap-4 md:gap-8 font-manrope text-[10px] md:text-xs tracking-widest uppercase font-semibold">
+        <a class="text-slate-400 hover:text-white transition-colors" href="#about">About</a>
+        <a class="text-slate-400 hover:text-white transition-colors" href="#services">Services</a>
+        <a class="text-slate-400 hover:text-white transition-colors" href="#philosophy">Philosophy</a>
+        <a class="text-tertiary hover:text-white transition-colors" href="#">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Insights scroll script
+    document.addEventListener('DOMContentLoaded', () => {
+      const wrapper = document.getElementById('insights-wrapper');
+      const track = document.getElementById('cards-track');
+
+      function updateScroll() {
+        const rect = wrapper.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+        const scrollableDistance = rect.height - windowHeight;
+
+        let progress = -rect.top / scrollableDistance;
+        progress = Math.max(0, Math.min(1, progress));
+
+        const padding = window.innerWidth > 768 ? 100 : 40;
+        const maxTranslate = track.scrollWidth - window.innerWidth + padding;
+
+        if (rect.top <= 0 && rect.bottom >= windowHeight) {
+          track.style.transform = `translateX(-${progress * maxTranslate}px)`;
+        } else if (rect.top > 0) {
+          track.style.transform = `translateX(0px)`;
+        } else if (rect.bottom < windowHeight) {
+          track.style.transform = `translateX(-${maxTranslate}px)`;
+        }
+      }
+
+      window.addEventListener('scroll', updateScroll, { passive: true });
+      window.addEventListener('resize', updateScroll, { passive: true });
+      updateScroll();
+
+
+      // --- Testimonials Slider Logic ---
+      const testTrack = document.getElementById('testimonials-track');
+      const prevTestBtn = document.getElementById('prev-testimonial');
+      const nextTestBtn = document.getElementById('next-testimonial');
+      const testDotsContainer = document.getElementById('testimonial-dots');
+      const testCards = testTrack.querySelectorAll('.snap-start');
+
+      if (testTrack && testCards.length > 0) {
+        // Generate dots dynamically
+        testCards.forEach((_, index) => {
+          const dot = document.createElement('button');
+          dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
+          dot.addEventListener('click', () => {
+            const scrollLeft = testCards[index].offsetLeft - testTrack.offsetLeft;
+            testTrack.scrollTo({ left: scrollLeft, behavior: 'smooth' });
+          });
+          testDotsContainer.appendChild(dot);
+        });
+
+        const testDots = testDotsContainer.querySelectorAll('button');
+
+        // Update active dot based on scroll position
+        const updateDots = () => {
+          const cardWidth = testCards[0].offsetWidth;
+          let index = Math.round(testTrack.scrollLeft / cardWidth);
+          if (index >= testCards.length) index = testCards.length - 1;
+          if (index < 0) index = 0;
+
+          testDots.forEach((dot, i) => {
+            if (i === index) {
+              dot.className = 'w-6 md:w-8 h-2 md:h-2.5 rounded-full bg-primary transition-all duration-300';
+            } else {
+              dot.className = 'w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-primary/20 hover:bg-primary/40 transition-all duration-300';
+            }
+          });
+        };
+
+        // Arrow button clicks
+        nextTestBtn.addEventListener('click', () => {
+          const cardWidth = testCards[0].clientWidth;
+          const gap = window.innerWidth < 768 ? 16 : 24; // Tailwind gap-4 or gap-6
+          testTrack.scrollBy({ left: cardWidth + gap, behavior: 'smooth' });
+        });
+
+        prevTestBtn.addEventListener('click', () => {
+          const cardWidth = testCards[0].clientWidth;
+          const gap = window.innerWidth < 768 ? 16 : 24;
+          testTrack.scrollBy({ left: -(cardWidth + gap), behavior: 'smooth' });
+        });
+
+        // Listeners
+        testTrack.addEventListener('scroll', updateDots, { passive: true });
+        window.addEventListener('resize', updateDots);
+
+        // Initialize
+        updateDots();
+      }
+    });
+
+    // Form Submission Script
+    function handleFormSubmit(e) {
+      e.preventDefault(); // Prevent page reload
+
+      const btn = document.getElementById('submitBtn');
+      const form = document.getElementById('contactForm');
+      const successMsg = document.getElementById('thankYouMsg');
+
+      // Show loading state on button
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<span class="material-symbols-outlined animate-spin mr-2">progress_activity</span> Submitting...';
+      btn.disabled = true;
+      btn.classList.add('opacity-80', 'cursor-not-allowed');
+
+      // Simulate network request (1.5 seconds)
+      setTimeout(() => {
+        // Hide form and show thank you message
+        form.style.opacity = '0';
+        setTimeout(() => {
+          form.classList.add('hidden');
+          successMsg.classList.remove('hidden');
+          successMsg.classList.add('flex');
+
+          // Reset button for future use
+          btn.innerHTML = originalText;
+          btn.disabled = false;
+          btn.classList.remove('opacity-80', 'cursor-not-allowed');
+          form.reset(); // Clear input fields
+          form.style.opacity = '1';
+        }, 300);
+      }, 1500);
+    }
+
+    // Reset Form Script
+    function resetForm() {
+      const form = document.getElementById('contactForm');
+      const successMsg = document.getElementById('thankYouMsg');
+
+      successMsg.classList.add('hidden');
+      successMsg.classList.remove('flex');
+      form.classList.remove('hidden');
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      // Counter Animation Logic
+      const counters = document.querySelectorAll(".counter");
+      const statsSection = document.getElementById("stats-section");
+
+      // Custom animation function for smooth counting
+      const animateValue = (obj, start, end, duration) => {
+        let startTimestamp = null;
+        const step = (timestamp) => {
+          if (!startTimestamp) startTimestamp = timestamp;
+          const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+          // Ease out effect (starts fast, slows down at the end)
+          const easeProgress = progress * (2 - progress);
+          obj.innerHTML = Math.floor(easeProgress * (end - start) + start);
+          if (progress < 1) {
+            window.requestAnimationFrame(step);
+          }
+        };
+        window.requestAnimationFrame(step);
+      };
+
+      // Intersection Observer to trigger when scrolled into view
+      if (statsSection && counters.length > 0) {
+        const observer = new IntersectionObserver((entries, observer) => {
+          const [entry] = entries;
+          if (entry.isIntersecting) {
+            counters.forEach(counter => {
+              const target = parseInt(counter.getAttribute("data-target"));
+              animateValue(counter, 0, target, 2000); // 2000ms = 2 seconds animation
+            });
+            // Stop observing once animated so it doesn't repeat every time
+            observer.unobserve(statsSection);
+          }
+        }, {
+          root: null,
+          threshold: 0.5 // Trigger animation when 50% of the section is visible
+        });
+
+        observer.observe(statsSection);
+      }
+    });
+  </script>
+
+</body>
+
+</html>
